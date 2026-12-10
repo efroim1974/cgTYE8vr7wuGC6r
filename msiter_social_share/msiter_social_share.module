@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function msiter_social_share_theme($existing, $type, $theme, $path) {
+  return [
+    'msiter_social_share' => [
+      'variables' => [
+        'url' => NULL,
+        'label' => NULL,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements template_preprocess_HOOK().
+ */
+function template_preprocess_msiter_social_share(&$variables) {
+  $module_path = \Drupal::service('module_handler')->getModule('msiter_social_share')->getPath();
+  $variables['module_path'] = $module_path;
+}

@@ -1,0 +1,16 @@
+.msiter-social-share {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.msiter-social-share__link {
+  margin-right: 5px;
+}
+.msiter-social-share__link:last-child {
+  margin-right: 0;
+}
+.msiter-social-share__link, .msiter-social-share__link:hover, .msiter-social-share__link:focus, .msiter-social-share__link:visited {
+  color: #4b4b4b;
+}
+.msiter-social-share__link:hover, .msiter-social-share__link:focus {
+  opacity: 0.8;
+}

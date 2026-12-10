@@ -1,0 +1,19 @@
+{{ attach_library('msiter_social_share/social-share-icons') }}
+{% apply spaceless %}
+{% set share_links = {
+  'rss': ['//msiter.ru/rss', 'square-rss', 'RSS'],
+  'vk': ['https://vk.com/share.php?url=' ~ url ~ '&title=' ~ label, 'square-vk', 'ВКонтакте'],
+  'odnoklassniki': ['https://connect.ok.ru/offer?url=' ~ url ~ '&title=' ~ label, 'square-odnoklassniki', 'Одноклассники'],
+  'telegram': ['https://telegram.me/share/url?url=' ~ url ~ '&text=' ~ label, 'square-telegram', 'Telegram'],
+} %}
+{% set bem_block = 'msiter-social-share' %}
+<div{{ attributes.addClass(bem_block) }}>
+  {% for social_network, share_url in share_links %}
+    <a href="{{ share_url[0] }}"
+       class="{{ bem_block }}__link"
+       title="{{ share_url[2] }}"
+       rel="noopener nofollow"
+       target="_blank"><img src="/{{ module_path }}/img/{{ share_url[1] }}.svg" width="32" height="32" alt="{{ social_network }}" /></a>
+  {% endfor %}
+</div>
+{% endapply %}
