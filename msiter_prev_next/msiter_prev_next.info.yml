@@ -1,5 +1,0 @@
-name: 'Msiter: Previous-Next Buttons'
-description: 'Creates custom previous-next material buttons'
-type: module
-core_version_requirement: ^9 || ^10
-package: 'Msiter Utilities'

@@ -1,5 +1,0 @@
-prev-next-buttons:
-  version: VERSION
-  css:
-    component:
-      css/prev-next-buttons.min.css: { minified: true }
