@@ -1,0 +1,5 @@
+name: 'Msiter: Breadcrumbs'
+description: 'Creates custom breadcrumbs specific for msiter.ru site'
+type: module
+core_version_requirement: ^9 || ^10
+package: 'Msiter Utilities'

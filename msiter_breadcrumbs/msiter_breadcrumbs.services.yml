@@ -1,0 +1,41 @@
+services:
+  msiter_breadcrumbs_articles.breadcrumb:
+    class: Drupal\msiter_breadcrumbs\MsiterArticlesBreadcrumb
+    arguments: []
+    tags:
+      - { name: breadcrumb_builder, priority: 1000 }
+  msiter_breadcrumbs_js_props_methods.breadcrumb:
+    class: Drupal\msiter_breadcrumbs\MsiterJSPropsMethodsBreadcrumb
+    arguments: ['@router.request_context', '@access_manager', '@router', '@path_processor_manager', '@config.factory',  '@title_resolver', '@current_user', '@path.current', '@path.matcher']
+    tags:
+      - { name: breadcrumb_builder, priority: 1000 }
+  msiter_breadcrumbs_html_attribute.breadcrumb:
+    class: Drupal\msiter_breadcrumbs\MsiterHtmlAttributeBreadcrumb
+    arguments: ['@router.request_context', '@access_manager', '@router', '@path_processor_manager', '@config.factory',  '@title_resolver', '@current_user', '@path.current', '@path.matcher']
+    tags:
+      - { name: breadcrumb_builder, priority: 1000 }
+  msiter_breadcrumbs_html_attrglobal.breadcrumb:
+    class: Drupal\msiter_breadcrumbs\MsiterHtmlAttrGlobalBreadcrumb
+    arguments: ['@router.request_context', '@access_manager', '@router', '@path_processor_manager', '@config.factory',  '@title_resolver', '@current_user', '@path.current', '@path.matcher']
+    tags:
+      - { name: breadcrumb_builder, priority: 1000 }
+  msiter_breadcrumbs_html_attrevents.breadcrumb:
+    class: Drupal\msiter_breadcrumbs\MsiterHtmlAttrEventsBreadcrumb
+    arguments: ['@router.request_context', '@access_manager', '@router', '@path_processor_manager', '@config.factory',  '@title_resolver', '@current_user', '@path.current', '@path.matcher']
+    tags:
+      - { name: breadcrumb_builder, priority: 1000 }
+  msiter_breadcrumbs_main_reference_page.breadcrumb:
+    class: Drupal\msiter_breadcrumbs\MsiterMainReferencePageBreadcrumb
+    arguments: ['@router.request_context', '@access_manager', '@router', '@path_processor_manager', '@config.factory',  '@title_resolver', '@current_user', '@path.current', '@path.matcher']
+    tags:
+      - { name: breadcrumb_builder, priority: 1000 }
+  msiter_breadcrumbs_tutorial.breadcrumb:
+    class: Drupal\msiter_breadcrumbs\MsiterTutorialBreadcrumb
+    arguments: ['@entity_type.manager']
+    tags:
+      - { name: breadcrumb_builder, priority: 1000 }
+  msiter_breadcrumbs_articles_list.breadcrumb:
+    class: Drupal\msiter_breadcrumbs\MsiterArticlesListBreadcrumb
+    arguments: ['@router.request_context', '@access_manager', '@router', '@path_processor_manager', '@config.factory',  '@title_resolver', '@current_user', '@path.current', '@path.matcher']
+    tags:
+      - { name: breadcrumb_builder, priority: 1010 }
