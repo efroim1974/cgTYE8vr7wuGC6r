@@ -1,3 +1,0 @@
-services:
-  msiter_social_share.social_link_manager:
-    class: Drupal\msiter_social_share\SocialLinkManager
