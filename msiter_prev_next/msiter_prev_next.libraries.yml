@@ -1,0 +1,5 @@
+prev-next-buttons:
+  version: VERSION
+  css:
+    component:
+      css/prev-next-buttons.css: {}

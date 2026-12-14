@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Contains msiter_social_share.module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function msiter_social_share_theme($existing, $type, $theme, $path): array {
+  return [
+    'msiter_social_share' => [
+      'variables' => [
+        'url' => NULL,
+        'label' => NULL,
+        'social_links' => [],
+        'use_module_styles' => TRUE,
+      ],
+    ],
+  ];
+}

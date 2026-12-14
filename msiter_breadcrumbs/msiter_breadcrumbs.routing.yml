@@ -1,0 +1,7 @@
+msiter_breadcrumbs.settings:
+  path: '/admin/config/search/msiter-breadcrumbs'
+  defaults:
+    _form: '\Drupal\msiter_breadcrumbs\Form\SettingsForm'
+    _title: 'Msiter Breadcrumbs Settings'
+  requirements:
+    _permission: 'administer site configuration'

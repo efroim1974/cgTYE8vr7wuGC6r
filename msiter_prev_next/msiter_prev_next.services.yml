@@ -1,0 +1,5 @@
+services:
+  msiter_prev_next.adjacent_node_helper:
+    class: Drupal\msiter_prev_next\AdjacentNodeHelper
+    arguments:
+      - '@entity_type.manager'

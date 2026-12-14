@@ -1,0 +1,7 @@
+name: 'Msiter: Social Share Icons'
+description: 'Creates custom block with configurable social share icons'
+type: module
+core_version_requirement: ^10.3 || ^11
+package: 'Msiter Utilities'
+dependencies:
+  - drupal:block

@@ -1,0 +1,5 @@
+social-share-icons:
+  version: VERSION
+  css:
+    theme:
+      css/msiter-social-share.min.css: {}
