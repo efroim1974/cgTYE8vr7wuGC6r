@@ -1,6 +1,0 @@
-msiter_breadcrumbs.settings:
-  title: 'Msiter Breadcrumbs'
-  parent: system.admin_config_search
-  description: 'Configure custom breadcrumbs'
-  route_name: msiter_breadcrumbs.settings
-  weight: 100
