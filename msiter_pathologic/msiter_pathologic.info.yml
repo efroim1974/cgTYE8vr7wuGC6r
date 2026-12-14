@@ -1,0 +1,7 @@
+name: 'Msiter: Pathologic'
+description: 'Changes paths to aliases in pathologic input filter'
+type: module
+core_version_requirement: ^9 || ^10
+package: 'Msiter Utilities'
+dependencies:
+  - pathologic:pathologic
