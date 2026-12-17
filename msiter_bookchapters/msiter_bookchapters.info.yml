@@ -1,8 +1,0 @@
-name: 'Msiter: Book Chapters Block'
-description: 'Creates navigation block with all chapters of the book'
-type: module
-core_version_requirement: ^9 || ^10
-package: 'Msiter Utilities'
-dependencies:
-  - drupal:block
-  - drupal:book
