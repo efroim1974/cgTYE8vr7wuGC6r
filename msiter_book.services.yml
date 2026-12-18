@@ -1,0 +1,57 @@
+services:
+  msiter_book.breadcrumb:
+    class: Drupal\msiter_book\MsiterBookBreadcrumbBuilder
+    arguments: ['@entity_type.manager', '@current_user', '@entity.repository', '@language_manager']
+    tags:
+      - { name: breadcrumb_builder, priority: 701 }
+  msiter_book.manager:
+    class: Drupal\msiter_book\MsiterBookManager
+    arguments: ['@entity_type.manager', '@string_translation', '@config.factory', '@msiter_book.outline_storage', '@renderer', '@language_manager', '@entity.repository', '@book.backend_chained_cache', '@book.memory_cache']
+    lazy: true
+  Drupal\msiter_book\MsiterBookManagerInterface: '@msiter_book.manager'
+  book.outline:
+    class: Drupal\msiter_book\MsiterBookOutline
+    arguments: ['@msiter_book.manager']
+  Drupal\msiter_book\MsiterBookOutline: '@book.outline'
+  msiter_book.export:
+    class: Drupal\msiter_book\MsiterBookExport
+    arguments: ['@entity_type.manager', '@msiter_book.manager', '@entity.repository']
+  Drupal\msiter_book\MsiterBookExport: '@msiter_book.export'
+  msiter_book.outline_storage:
+    class: Drupal\msiter_book\MsiterBookOutlineStorage
+    arguments: ['@database']
+    tags:
+      - { name: backend_overridable }
+  Drupal\msiter_book\MsiterMsiterBookOutlineStorageInterface: '@msiter_book.outline_storage'
+  access_check.book.removable:
+    class: Drupal\msiter_book\Access\MsiterBookNodeIsRemovableAccessCheck
+    arguments: ['@msiter_book.manager']
+    tags:
+      - { name: access_check, applies_to: _access_book_removable }
+  cache_context.route.msiter_book_navigation:
+    class: Drupal\msiter_book\Cache\MsiterBookNavigationCacheContext
+    arguments: ['@current_route_match', '@msiter_book.manager']
+    tags:
+      - { name: cache.context}
+
+  msiter_book.uninstall_validator:
+    class: Drupal\msiter_book\MsiterBookUninstallValidator
+    tags:
+      - { name: module_install.uninstall_validator }
+    arguments: ['@msiter_book.outline_storage', '@entity_type.manager', '@string_translation']
+    lazy: true
+  book.memory_cache:
+    class: Drupal\Core\Cache\MemoryCache\MemoryCacheInterface
+    tags:
+      - { name: cache.bin.memory, default_backend: cache.backend.memory.memory }
+    factory: ['@cache_factory', 'get']
+    arguments: [memory_cache]
+  book.backend_chained_cache:
+    class: Drupal\Core\Cache\BackendChain
+    calls:
+      - [appendBackend, ['@book.memory_cache']]
+      - [appendBackend, ['@cache.data']]
+    tags:
+      # This tag ensures that Drupal's cache_tags.invalidator service
+      # invalidates also this cache data.
+      - { name: cache.bin.memory }
