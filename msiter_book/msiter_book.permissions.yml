@@ -1,0 +1,15 @@
+administer msiter_book outlines:
+  title: 'Administer Msiter Book outlines'
+create new msiter_books:
+  title: 'Create new Msiter Books'
+add content to msiter_books:
+  title: 'Add content and child pages to Msiter Books and manage their hierarchies'
+add any content to msiter_books:
+  title: 'Add non-book content to Msiter Book outlines'
+  description: 'This permission is only considered if a role is already granted the <em>Add content and child pages to Msiter Books and manage their hierarchies</em> permission.'
+  restrict access: true
+access msiter_book printer-friendly version:
+  title: 'View printer-friendly Msiter Books'
+  description: 'View a book page and all of its sub-pages as a single document for ease of printing. Can be performance heavy.'
+reorder msiter_book pages:
+  title: 'Reorder child page of a Msiter Book'

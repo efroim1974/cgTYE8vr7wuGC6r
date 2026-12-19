@@ -1,0 +1,83 @@
+msiter_book.render:
+  path: '/msiter-book'
+  defaults:
+    _controller: '\Drupal\msiter_book\Controller\MsiterBookController::bookRender'
+    _title: 'Msiter Books'
+  requirements:
+    _permission: 'access content'
+
+msiter_book.admin:
+  path: '/admin/structure/msiter-book'
+  defaults:
+    _controller: '\Drupal\msiter_book\Controller\MsiterBookController::adminOverview'
+    _title: 'Msiter Books'
+  requirements:
+    _permission: 'administer msiter_book outlines'
+
+msiter_book.settings:
+  path: '/admin/structure/msiter-book/settings'
+  defaults:
+    _form: '\Drupal\msiter_book\Form\MsiterBookSettingsForm'
+    _title: 'Msiter Book settings'
+  requirements:
+    _permission: 'administer site configuration'
+
+msiter_book.export:
+  path: '/msiter-book/export/{type}/{node}'
+  defaults:
+    _controller: '\Drupal\msiter_book\Controller\MsiterBookController::bookExport'
+  requirements:
+    _entity_access: 'node.view'
+    _access_msiter_book_node_print: 'TRUE'
+    node: \d+
+
+entity.node.msiter_book_outline_form:
+  path: '/node/{node}/outline'
+  defaults:
+    _entity_form: 'node.msiter_book_outline'
+    _title: 'Outline'
+  requirements:
+    _entity_access: 'node.view'
+    _access_msiter_book_node_outline: 'TRUE'
+    node: \d+
+  options:
+    _node_operation_route: TRUE
+
+msiter_book.admin_edit:
+  path: '/admin/structure/msiter-book/{node}'
+  defaults:
+    _form: '\Drupal\msiter_book\Form\MsiterBookAdminEditForm'
+    _title: 'Re-order book pages and change titles'
+  requirements:
+    _permission: 'administer msiter_book outlines'
+    _entity_access: 'node.view'
+    node: \d+
+
+entity.node.msiter_book_remove_form:
+  path: '/node/{node}/outline/remove'
+  defaults:
+    _form: '\Drupal\msiter_book\Form\MsiterBookRemoveForm'
+    _title: 'Remove from outline'
+  options:
+    _node_operation_route: TRUE
+  requirements:
+    _entity_access: 'node.view'
+    _access_msiter_book_node_outline: 'TRUE'
+    _access_msiter_book_removable: 'TRUE'
+    node: \d+
+
+msiter_book.node_child_ordering:
+  path: '/node/{node}/child-ordering'
+  defaults:
+    _form: 'Drupal\msiter_book\Form\MsiterBookAdminEditForm'
+    _title: 'Re-order book pages and change titles'
+    parameters:
+      node:
+        type: entity:node
+  options:
+    _admin_route: TRUE
+  requirements:
+    _permission: 'administer msiter_book outlines'
+    _entity_access: 'node.view'
+    _custom_access: '\Drupal\msiter_book\Controller\RouteAccessController::access'
+    node: \d+

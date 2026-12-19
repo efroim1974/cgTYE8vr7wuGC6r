@@ -1,0 +1,10 @@
+msiter_book.admin:
+  title: 'Msiter Books'
+  description: 'Manage your site''s Msiter Book outlines.'
+  parent: system.admin_structure
+  route_name: msiter_book.admin
+
+msiter_book.render:
+  title: 'Msiter Books'
+  route_name: msiter_book.render
+  enabled: 0
